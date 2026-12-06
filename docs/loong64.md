@@ -63,8 +63,9 @@ cargo build --release --locked \
   --config 'profile.release.lto=false'
 ```
 
-`TRANSCRIBE_CMAKE_ARGS="-DGGML_NATIVE=OFF"` builds ggml's CPU kernels for the
-loongarch64 baseline rather than tuning them to this machine.
+Do not add `TRANSCRIBE_CMAKE_ARGS="-DGGML_NATIVE=OFF"`: that switch is for
+portable x86 builds. On loongarch64 ggml picks `-march=loongarch64 -mlsx -mlasx`
+itself, and turning it off only makes inference slower.
 
 The executable lands in `target/release/hex`:
 
@@ -95,6 +96,21 @@ Install and run:
 sudo apt install ./dist/hex-3.6.1-linux-loong64.deb
 hex app                       # or `hex start`, or the application launcher
 hex model install sense_voice_small
+```
+
+## Released build
+
+A build of this branch is published at
+<https://github.com/forgequanta/hex/releases/tag/v3.6.1-loong64>:
+
+| Artifact | Download |
+| --- | --- |
+| `.deb` | <https://github.com/forgequanta/hex/releases/download/v3.6.1-loong64/hex-3.6.1-linux-loong64.deb> |
+| `.tar.gz` | <https://github.com/forgequanta/hex/releases/download/v3.6.1-loong64/hex-3.6.1-linux-loong64.tar.gz> |
+
+```sh
+curl -fLO https://github.com/forgequanta/hex/releases/download/v3.6.1-loong64/hex-3.6.1-linux-loong64.deb
+sudo apt install ./hex-3.6.1-linux-loong64.deb
 ```
 
 The `.deb` depends on `libopenblas0` as well as the libraries the upstream

@@ -7,6 +7,7 @@ Start with the document for your task.
 - [`../README.md`](../README.md): install and use Hex on macOS, Windows, and Linux.
 - [`windows.md`](windows.md): Windows x64 and ARM64 requirements, installation, and source builds.
 - [`linux.md`](linux.md): Linux X11 and Wayland requirements, portals, and installation.
+- [`loong64.md`](loong64.md): the LoongArch64 (loong64) port: what changed, how to build and package, and what is verified.
 - [`nix.md`](nix.md): Nix flake packaging, development shell, and Home Manager autostart.
 - [`../site/public/docs/transforms.md`](../site/public/docs/transforms.md): TypeScript transformation API (`~/.config/hex/hex.config.ts`).
 - [`../site/public/docs/admin.md`](../site/public/docs/admin.md): macOS managed-preference feature locks (`anomaly.hex`).

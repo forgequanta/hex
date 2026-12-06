@@ -15,7 +15,9 @@ repository = "https://github.com/anomalyco/hex"
 # defeat `exclude`.
 [workspace]
 members = ["crates/console", "crates/router"]
-exclude = ["crates/capture", "crates/capture-core"]
+# `third_party/rune-core` (and `rune-motion` beside it) is vendored below, not
+# built as a workspace member: the root package depends on it by path.
+exclude = ["crates/capture", "crates/capture-core", "third_party/rune-core", "third_party/rune-motion"]
 
 [[test]]
 name = "keyboard_layout"
@@ -68,6 +70,20 @@ parley_engine = { git = "https://github.com/anomalyco/rune.git", rev = "9d4b4636
 wgpu-hal = { git = "https://github.com/anomalyco/rune.git", rev = "9d4b4636f1f7e6d172053a0b6469a334c0bfc227" }
 accesskit_windows = { git = "https://github.com/anomalyco/rune.git", rev = "9d4b4636f1f7e6d172053a0b6469a334c0bfc227" }
 accesskit_macos = { git = "https://github.com/anomalyco/rune.git", rev = "9d4b4636f1f7e6d172053a0b6469a334c0bfc227" }
+
+# LoongArch64: `rune-core` at this revision refuses to start on a CPU without
+# 128-bit compare-and-swap (`live.rs`'s `AtomicU128::is_lock_free` assertion),
+# which Loongson 3A5000 and 3A6000 lack before `scq`. `third_party/rune-core`
+# is that crate copied from the same revision with only that check removed
+# (portable-atomic's sequence-lock fallback keeps publication whole), and
+# `rune-motion` is copied beside it because `rune-core` depends on it by path.
+# Patching the git source keeps every other Rune crate on the pinned revision
+# while giving all of them the one `rune-core`. Re-made by
+# `scripts/vendor-rune-core.sh <rev>`.
+[patch."https://github.com/anomalyco/rune.git"]
+rune-core = { path = "third_party/rune-core" }
+rune-motion = { path = "third_party/rune-motion" }
+
 
 [dependencies]
 clap = { version = "4.6.7", features = ["derive"] }

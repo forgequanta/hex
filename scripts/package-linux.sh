@@ -23,8 +23,10 @@ command -v "$nfpm" >/dev/null 2>&1 || {
 case "$label" in
   x64) arch=amd64 ;;
   arm64) arch=arm64 ;;
+  # Debian's ABI name for LoongArch64; dpkg and rpm both accept it.
+  loong64) arch=loong64 ;;
   *)
-    echo "The architecture must be x64 or arm64, not $label." >&2
+    echo "The architecture must be x64, arm64, or loong64, not $label." >&2
     exit 1
     ;;
 esac

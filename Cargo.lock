@@ -5625,7 +5625,6 @@ dependencies = [
 [[package]]
 name = "rune-core"
 version = "0.0.1"
-source = "git+https://github.com/anomalyco/rune.git?rev=9d4b4636f1f7e6d172053a0b6469a334c0bfc227#9d4b4636f1f7e6d172053a0b6469a334c0bfc227"
 dependencies = [
  "js-sys",
  "libc",
@@ -5754,7 +5753,6 @@ dependencies = [
 [[package]]
 name = "rune-motion"
 version = "0.1.0"
-source = "git+https://github.com/anomalyco/rune.git?rev=9d4b4636f1f7e6d172053a0b6469a334c0bfc227#9d4b4636f1f7e6d172053a0b6469a334c0bfc227"
 
 [[package]]
 name = "rune-spell"

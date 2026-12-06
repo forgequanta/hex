@@ -344,6 +344,7 @@ fn driver_now() -> String {
                     "/usr/lib",
                     "/usr/lib64",
                     "/usr/lib/x86_64-linux-gnu",
+                    "/usr/lib/loongarch64-linux-gnu",
                     "/run/opengl-driver/lib",
                 ]
                 .iter()

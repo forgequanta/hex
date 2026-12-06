@@ -21,8 +21,11 @@ done
 case "$(uname -s) $(uname -m)" in
   "Linux x86_64") label=x64 elf='x86-64' ;;
   "Linux aarch64") label=arm64 elf='ARM aarch64' ;;
+  # LoongArch64 (loong64) Linux, the port's own target: no upstream release
+  # exists for it, so the label only names this build's own artifacts.
+  "Linux loongarch64") label=loong64 elf='LoongArch' ;;
   *)
-    echo "Linux releases must be built on x86_64 or aarch64 Linux." >&2
+    echo "Linux releases must be built on x86_64, aarch64, or loongarch64 Linux." >&2
     exit 1
     ;;
 esac

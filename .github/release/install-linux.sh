@@ -163,8 +163,13 @@ uninstall() {
 case "$(uname -s) $(uname -m)" in
   "Linux x86_64") target=linux-x64 ;;
   "Linux aarch64") target=linux-arm64 ;;
+  # The LoongArch64 port has no artifact on the release service; this only
+  # lets a local build be installed (HEX_INSTALL_ARTIFACT) and lets a 2.3.1
+  # install adopt the managed layout (updater::legacy). Downloading one still
+  # fails with "Hex <version> has no linux-loong64 build."
+  "Linux loongarch64") target=linux-loong64 ;;
   *)
-    echo "Hex supports x86_64 and aarch64 Linux." >&2
+    echo "Hex supports x86_64, aarch64, and loongarch64 Linux." >&2
     exit 1
     ;;
 esac

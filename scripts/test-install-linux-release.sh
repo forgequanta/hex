@@ -15,8 +15,11 @@ done
 case "$(uname -s) $(uname -m)" in
   "Linux x86_64") target=linux-x64 ;;
   "Linux aarch64") target=linux-arm64 ;;
+  # The LoongArch64 port has no artifact on the release service; the fixture
+  # service here names this target itself, so the installer's local paths run.
+  "Linux loongarch64") target=linux-loong64 ;;
   *)
-    echo "Installer test requires x86_64 or aarch64 Linux." >&2
+    echo "Installer test requires x86_64, aarch64, or loongarch64 Linux." >&2
     exit 1
     ;;
 esac

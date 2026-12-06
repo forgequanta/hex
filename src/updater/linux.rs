@@ -22,6 +22,11 @@ use super::protocol::is_version_name;
 pub const TARGET: &str = "linux-x64";
 #[cfg(target_arch = "aarch64")]
 pub const TARGET: &str = "linux-arm64";
+// Anomaly publishes no LoongArch artifact, and no manifest names this target,
+// so a build here never finds an update to install (`method` reports a source
+// build or a package, never a direct install).
+#[cfg(target_arch = "loongarch64")]
+pub const TARGET: &str = "linux-loong64";
 pub const DOWNLOAD_TARGET: &str = TARGET;
 
 /// Anomaly's ed25519 Linux release key, `.github/release/linux-signing.pub`
@@ -71,6 +76,14 @@ const PACKAGES: [(&str, &[&str], &str); 3] = [
     ("pacman", &["-Qqo"], "aur"),
     ("dpkg-query", &["-S"], "deb-arm64"),
     ("rpm", &["-qf"], "rpm-arm64"),
+];
+// LoongArch has no published package either; the kind still names what
+// package manager owns the executable, so Hex never tries to update it.
+#[cfg(target_arch = "loongarch64")]
+const PACKAGES: [(&str, &[&str], &str); 3] = [
+    ("pacman", &["-Qqo"], "aur"),
+    ("dpkg-query", &["-S"], "deb-loong64"),
+    ("rpm", &["-qf"], "rpm-loong64"),
 ];
 
 /// The marker `scripts/install-linux.sh` leaves beside an executable it
